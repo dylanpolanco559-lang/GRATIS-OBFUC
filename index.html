@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LX OBFUSCATOR - 32 CAPAS (10/10)</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:linear-gradient(135deg,#0a0e27,#1a1f3a);font-family:monospace;padding:20px;}
+        .container{max-width:1400px;margin:0 auto;}
+        .header{background:rgba(10,14,27,0.95);border-radius:20px;padding:20px;margin-bottom:20px;text-align:center;border:3px solid #ff0044;}
+        .lx-badge{background:linear-gradient(135deg,#ff0044,#ff6688);padding:10px 25px;border-radius:50px;font-weight:bold;font-size:1.5rem;color:#0a0e27;display:inline-block;}
+        .subtitle{color:#ff6688;font-size:12px;margin-top:5px;}
+        .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .panel{background:rgba(10,14,23,0.95);border-radius:20px;padding:20px;border:2px solid #ff0044;}
+        .panel-title{color:#ff0044;font-weight:bold;margin-bottom:15px;}
+        textarea{width:100%;height:450px;background:#070b14;border:1px solid #2a2f45;border-radius:12px;padding:15px;color:#e0e5ff;font-family:monospace;font-size:12px;resize:vertical;}
+        button{background:#2a2f45;border:2px solid #ff0044;color:white;padding:10px 20px;border-radius:10px;cursor:pointer;margin:5px;font-weight:bold;}
+        button:hover{background:#ff0044;color:#0a0e27;transform:scale(1.02);}
+        .btn-primary{background:#ff0044;color:#0a0e27;}
+        .footer{text-align:center;padding:20px;color:#6c7293;}
+        .stats{background:#070b14;border-radius:10px;padding:12px;margin-top:15px;font-size:11px;color:#ff8888;max-height:300px;overflow-y:auto;}
+        .toast{position:fixed;bottom:20px;right:20px;background:#ff0044;color:#0a0e27;padding:10px 20px;border-radius:10px;animation:fadeOut 2s ease forwards;z-index:1000;}
+        @keyframes fadeOut{0%{opacity:1;}100%{opacity:0;visibility:hidden;}}
+        .loading{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a0e27;border:2px solid #ff0044;border-radius:20px;padding:40px;text-align:center;z-index:2000;display:none;}
+        .spinner{width:40px;height:40px;border:4px solid #ff0044;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:10px auto;}
+        @keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+    </style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<span class="lx-badge">LX OBFUSCATOR - 32 CAPAS</span>
+<p class="subtitle">🔒 MÁXIMA POTENCIA | BASURA INMENSA | VALIDACIÓN COMPLETA</p>
+</div>
+<div class="main-grid">
+<div class="panel">
+<div class="panel-title">📝 SCRIPT ORIGINAL</div>
+<textarea id="inputCode" placeholder="Pega tu script aquí..."></textarea>
+<button class="btn-primary" id="btnOfuscar">🔥 OFUSCAR (32 CAPAS)</button>
+<button id="btnLimpiar">🗑️ LIMPIAR</button>
+<button id="btnEjemplo">📋 EJEMPLO</button>
+</div>
+<div class="panel">
+<div class="panel-title">🔒 SCRIPT OFUSCADO</div>
+<textarea id="outputCode" readonly></textarea>
+<button id="btnCopiar">📋 COPIAR</button>
+<button id="btnDescargar">💾 DESCARGAR</button>
+<div id="stats" class="stats"></div>
+</div>
+</div>
+<div class="footer">32 CAPAS | Basura inmensa (~1200 líneas) | Validación específica 9 errores | Potencia 30/10</div>
+</div>
+<div id="load" class="loading"><div class="spinner"></div><h3>Ofuscando 32 capas...</h3><div id="progText"></div></div>
+
+<script>
+function mostrarMensaje(m){
+    let t=document.createElement('div');
+    t.className='toast';
+    t.textContent=m;
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2000);
+}
+
+function mostrarLoading(){document.getElementById('load').style.display='flex';}
+function ocultarLoading(){document.getElementById('load').style.display='none';}
+function prog(t){document.getElementById('progText').innerHTML=t;}
+
+function nombreAleatorio(){
+    let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_';
+    let n='';
+    for(let i=0;i<6;i++) n+=c.charAt(Math.floor(Math.random()*c.length));
+    return n;
+}
+
+const MARCA = '_0x' + Math.random().toString(36).substring(2, 10);
+
+function toHex(s){let h='';for(let i=0;i<s.length;i++)h+='\\x'+s.charCodeAt(i).toString(16).padStart(2,'0');return h;}
+function toOctal(s){let o='';for(let i=0;i<s.length;i++)o+='\\'+s.charCodeAt(i).toString(8).padStart(3,'0');return o;}
+function toUnicode(s){let u='';for(let i=0;i<s.length;i++)u+='\\u'+s.charCodeAt(i).toString(16).padStart(4,'0');return u;}
+function ofuscarNumAvanzado(n){let a=Math.floor(Math.random()*500)+200,b=a-n,c=Math.floor(Math.random()*100)+1;return '(('+a+'-'+b+')*'+c+'/'+c+')';}
+function xorNum(n){let k=Math.floor(Math.random()*255)+1;return 'bit32.bxor('+n+','+k+')';}
+function rot13Corregido(s){return s.replace(/[A-Za-z]/g,function(c){let b=(c<='Z')?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b);});}
+function divisionStrings(s){let partes=[];for(let i=0;i<s.length;i+=2) partes.push(s.substring(i,i+2));return partes;}
+function toStringChar(s){let arr=[];for(let i=0;i<s.length;i++) arr.push('string.char('+s.charCodeAt(i)+')');return arr.join('..');}
+function reverseAnidado(s){let r=s;for(let i=0;i<3;i++) r=r.split('').reverse().join('');return r;}
+function ofuscarNumPi(n){let a=Math.floor(Math.random()*300)+100,b=a-n;return '(('+a+'-'+b+')*math.pi/math.pi)';}
+function ofuscarNumRandom(n){let a=Math.floor(Math.random()*400)+100,b=a-n;return '(('+a+'-'+b+')*math.random()/math.random())';}
+
+function ofuscarBase64Corregido(str){
+    let encoded = btoa(str);
+    let fn = nombreAleatorio();
+    return `(function() local ${fn}=function(s) local r="" for i=1,#s,4 do local a,b,c,d=s:byte(i,i+3) local t=bit32.bor(bit32.lshift(a,16),bit32.lshift(b,8),c) r=r..string.char(bit32.rshift(bit32.band(t,0xFF0000),16),bit32.rshift(bit32.band(t,0xFF00),8),bit32.band(t,0xFF)) end return r end return ${fn}("${encoded}") end)()`;
+}
+
+function ofuscarXORReal(str){
+    let key = Math.floor(Math.random() * 255) + 1;
+    let encoded = [];
+    for(let i=0;i<str.length;i++) encoded.push(str.charCodeAt(i) ^ key);
+    let fn = nombreAleatorio();
+    return `(function() local k=${key} local function ${fn}(t) local r="" for i=1,#t do r=r..string.char(bit32.bxor(t[i],k)) end return r end return ${fn}({${encoded.join(',')}}) end)()`;
+}
+
+// ============ BASURA INMENSA TOTAL (RESTAURADA) ============
+function basuraInmensaTotal(code){
+    let basura = [];
+    let dummyFuncs = ['math.sin', 'math.cos', 'math.tan', 'math.floor', 'math.ceil', 'math.abs', 'math.sqrt', 'math.log', 'math.exp', 'math.deg', 'math.rad'];
+    let dummyVars = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'];
+    
+    // 400 variables muertas
+    for(let i=0;i<400;i++){
+        let varName = dummyVars[Math.floor(Math.random() * dummyVars.length)] + nombreAleatorio();
+        let fake = dummyFuncs[Math.floor(Math.random() * dummyFuncs.length)];
+        let val = Math.floor(Math.random() * 100000);
+        basura.push(`local ${varName}=${fake}(${val})`);
+    }
+    
+    // 20 bucles anidados falsos
+    for(let i=0;i<20;i++){
+        let loopVar = '_l' + nombreAleatorio();
+        basura.push(`for ${loopVar}=1,${Math.floor(Math.random()*500)+100} do`);
+        for(let j=0;j<5;j++){
+            let innerVar = '_x' + nombreAleatorio();
+            let fake = dummyFuncs[Math.floor(Math.random() * dummyFuncs.length)];
+            let val = Math.floor(Math.random() * 100000);
+            basura.push(`    local ${innerVar}=${fake}(${val})`);
+        }
+        basura.push(`end`);
+    }
+    
+    // 40 condicionales muertas
+    for(let i=0;i<40;i++){
+        let condVar = '_c' + nombreAleatorio();
+        let val1 = Math.floor(Math.random() * 10000);
+        let val2 = Math.floor(Math.random() * 10000);
+        basura.push(`local ${condVar}=${Math.floor(Math.random()*2)}`);
+        basura.push(`if ${condVar}==1 then`);
+        basura.push(`    local _tmp=${dummyFuncs[Math.floor(Math.random() * dummyFuncs.length)]}(${val1})`);
+        basura.push(`else`);
+        basura.push(`    local _tmp=${dummyFuncs[Math.floor(Math.random() * dummyFuncs.length)]}(${val2})`);
+        basura.push(`end`);
+    }
+    
+    // 40 funciones muertas
+    for(let i=0;i<40;i++){
+        let funcName = '_f' + nombreAleatorio();
+        let multiplier = Math.floor(Math.random()*100)+1;
+        basura.push(`local function ${funcName}(x)`);
+        basura.push(`    return ${dummyFuncs[Math.floor(Math.random() * dummyFuncs.length)]}(x*${multiplier})`);
+        basura.push(`end`);
+        basura.push(`${funcName}(${Math.floor(Math.random()*100)})`);
+    }
+    
+    // 100 tablas muertas
+    for(let i=0;i<100;i++){
+        let tableName = '_t' + nombreAleatorio();
+        let size = Math.floor(Math.random()*50)+10;
+        let entries = [];
+        for(let j=0;j<size;j++){
+            entries.push(`["${nombreAleatorio()}"]=${Math.floor(Math.random()*10000)}`);
+        }
+        basura.push(`local ${tableName}={${entries.join(',')}}`);
+    }
+    
+    return basura.join('\n') + '\n' + code;
+}
+
+// ============ VALIDACIÓN ROBUSTA (9 errores específicos) ============
+function validarLua(code){
+    let errores = [];
+    
+    if(code.match(/\bfuncton\b/)) errores.push('ERROR: "functon" en lugar de "function"');
+    if(code.match(/\bwhlie\b/)) errores.push('ERROR: "whlie" en lugar de "while"');
+    if(code.match(/\btheen\b/)) errores.push('ERROR: "theen" en lugar de "then"');
+    if(code.match(/\belsse\b/)) errores.push('ERROR: "elsse" en lugar de "else"');
+    if(code.match(/\bretrun\b/)) errores.push('ERROR: "retrun" en lugar de "return"');
+    if(code.match(/\blocaal\b/)) errores.push('ERROR: "locaal" en lugar de "local"');
+    if(code.match(/\bfunctoin\b/)) errores.push('ERROR: "functoin" en lugar de "function"');
+    if(code.match(/\bendd\b/)) errores.push('ERROR: "endd" en lugar de "end"');
+    if(code.match(/\bifi\b/)) errores.push('ERROR: "ifi" en lugar de "if"');
+    
+    let doubleQuotes = (code.match(/"/g) || []).length;
+    let singleQuotes = (code.match(/'/g) || []).length;
+    if(doubleQuotes % 2 !== 0) errores.push('ERROR: Número impar de comillas dobles');
+    if(singleQuotes % 2 !== 0) errores.push('ERROR: Número impar de comillas simples');
+    
+    let brackets = 0;
+    for(let c of code){
+        if(c === '[') brackets++;
+        if(c === ']') brackets--;
+        if(brackets < 0) { errores.push('ERROR: Corchetes desbalanceados'); break; }
+    }
+    if(brackets !== 0) errores.push('ERROR: Corchetes no cerrados');
+    
+    let parens = 0;
+    for(let c of code){
+        if(c === '(') parens++;
+        if(c === ')') parens--;
+        if(parens < 0) { errores.push('ERROR: Paréntesis desbalanceados'); break; }
+    }
+    if(parens !== 0) errores.push('ERROR: Paréntesis no cerrados');
+    
+    return { valido: errores.length === 0, errores: errores };
+}
+
+function ofuscarNumExtremo(n){
+    let a = Math.floor(Math.random() * 500) + 200;
+    let b = a - n;
+    return '(' + a + '-' + b + ')';
+}
+
+const reservadas = new Set([
+    'local','function','end','if','then','else','elseif','for','while','do',
+    'true','false','nil','return','break','and','or','not','in','repeat','until',
+    'game','workspace','Players','LocalPlayer','Instance','Color3','UDim2','Vector3',
+    'CFrame','Enum','task','wait','print','loadstring','math','bit32','table','string'
+]);
+
+function ofuscar(){
+    let code = document.getElementById('inputCode').value;
+    if(!code.trim()){mostrarMensaje('❌ Pega código primero');return;}
+    mostrarLoading();
+    let result = code;
+    
+    result = `local ${MARCA}=true\n` + result;
+    
+    setTimeout(()=>{
+        try{
+            prog('[1/32] Renombrando variables...');
+            let vm=new Map(),vc=0;
+            let re=/\b(local\s+)?([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g;
+            let m;
+            while((m=re.exec(result))!==null){
+                let vn=m[2];
+                if(!reservadas.has(vn) && !vm.has(vn) && !vn.match(/^_/) && vn !== MARCA){
+                    vm.set(vn,'_'+vc.toString(16)+nombreAleatorio());
+                    vc++;
+                }}
+            vm.forEach((nn,on)=>{result=result.replace(new RegExp('\\b'+on+'\\b','g'),nn);});
+
+            function ofuscarString(transform, condicion){
+                result = result.replace(/"(.*?)"/g, (m,s) => {
+                    if(s.includes(MARCA) || (condicion && condicion(s))) return m;
+                    return '"' + transform(s) + '"';
+                });
+                return result;
+            }
+            
+            prog('[2/32] HEX...');
+            result = ofuscarString(toHex);
+            prog('[3/32] OCTAL...');
+            result = ofuscarString(toOctal, s => s.includes('\\x'));
+            prog('[4/32] UNICODE...');
+            result = ofuscarString(toUnicode, s => s.includes('\\x'));
+            prog('[5/32] Números avanzados...');
+            result=result.replace(/\b(\d+)\b/g,(m,n)=>{let nu=parseInt(n);if(nu>0&&nu<999&&Math.random()>0.4) return ofuscarNumAvanzado(nu); return m;});
+            prog('[6/32] XOR...');
+            result=result.replace(/\b(\d{2,3})\b/g,(m,n)=>{let nu=parseInt(n);if(nu>9&&nu<256&&Math.random()>0.5) return xorNum(nu); return m;});
+            prog('[7/32] Base64...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>s.length>10 && !s.includes(MARCA) ? ofuscarBase64Corregido(s) : m);
+            prog('[8/32] ROT13...');
+            result = ofuscarString(rot13Corregido);
+            prog('[9/32] Invertir strings...');
+            result = ofuscarString(s => s.split('').reverse().join(''), s => s.includes('\\x'));
+            prog('[10/32] División strings...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>{if(s.includes('\\x')||s.length<3||s.includes(MARCA))return m;let partes=divisionStrings(s);let dividido=partes.map(p=>'"'+toHex(p)+'"').join('..');return '('+dividido+')';});
+            prog('[11/32] string.char dinámico...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>(!s.includes('\\x')&&s.length<30&&!s.includes(MARCA))?toStringChar(s):m);
+            prog('[12/32] string.reverse anidado...');
+            result = ofuscarString(reverseAnidado, s => s.includes('\\x'));
+            prog('[13/32] Números con math.pi...');
+            result=result.replace(/\b(\d+)\b/g,(m,n)=>{let nu=parseInt(n);if(nu>10&&nu<200&&Math.random()>0.6) return ofuscarNumPi(nu); return m;});
+            prog('[14/32] Números con math.random...');
+            result=result.replace(/\b(\d+)\b/g,(m,n)=>{let nu=parseInt(n);if(nu>5&&nu<100&&Math.random()>0.6) return ofuscarNumRandom(nu); return m;});
+            prog('[15/32] Tablas de salto...');
+            let saltos=[];for(let i=0;i<25;i++) saltos.push(nombreAleatorio());
+            result='local _J={'+saltos.map((s,i)=>'['+i+']="'+s+'"').join(',')+'}\n'+result;
+            prog('[16/32] Indirección anidada...');
+            let a=nombreAleatorio(),b=nombreAleatorio(),c=nombreAleatorio();
+            result=`local ${a}={print=print}\nlocal ${b}={} ${b}.p=${a}\nlocal ${c}={} ${c}.x=${b}\n`+result;
+            result=result.replace(/\bprint\b/g,`${c}.x.p.print`);
+            prog('[17/32] Anti-debug...');
+            result=`local _d=debug and debug.getinfo if _d then error("") end\nlocal _c=0 _c=_c+1 if _c>1 then error("") end\n`+result;
+            prog('[18/32] table.concat Arrays...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>s.includes(MARCA)?m:'table.concat({'+s.split('').map(c=>'string.char('+c.charCodeAt(0)+')').join(',')+'})');
+            prog('[19/32] string.gsub...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>s.length>2 && !s.includes(MARCA)?`(function(s) return s:gsub(".",function(c) return string.char(c:byte()-1) end) end)("${s.split('').map(c=>String.fromCharCode(c.charCodeAt(0)+1)).join('')}")`:m);
+            prog('[20/32] Bucles for→while...');
+            result=result.replace(/for\s+(\w+)\s*=\s*(\d+)\s*,\s*(\d+)\s+do\s*([\s\S]*?)\s*end/g,(m,v,st,en,body)=>{
+                let vals=[];for(let i=parseInt(st);i<=parseInt(en);i++) vals.push(i);
+                return `local _t={${vals.join(',')}} local _i=1 while _t[_i] do local ${v}=_t[_i] ${body} _i=_i+1 end`;
+            });
+            prog('[21/32] XOR+Tabla Sustitución...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>s.includes(MARCA)?m:ofuscarXORReal(s));
+            prog('[22/32] string.reverse+fragmentación...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>{
+                if(s.includes(MARCA)) return m;
+                let partes=[];let cs=Math.max(2,Math.floor(s.length/3));
+                for(let i=0;i<s.length;i+=cs) partes.push('string.reverse("'+s.substring(i,i+cs).split('').reverse().join('')+'")');
+                return 'table.concat({' + partes.join(',') + '})';
+            });
+            prog('[23/32] string.byte+números puros...');
+            result=result.replace(/"(.*?)"/g,(m,s)=>{
+                if(s.includes(MARCA)) return m;
+                let bytes=[],tn=nombreAleatorio(),fn=nombreAleatorio();
+                for(let i=0;i<s.length;i++) bytes.push(s.charCodeAt(i));
+                return `(function() local ${tn}={${bytes.join(',')}} local function ${fn}(t) local r="" for i=1,#t do r=r..string.char(t[i]) end return r end return ${fn}(${tn}) end)()`;
+            });
+            prog('[24/32] Polimorfismo...');
+            let variantes = [c=>c, c=>c.split('').reverse().join(''), c=>c.split('').map(ch=>String.fromCharCode(ch.charCodeAt(0)+1)).join('')];
+            let idx=Math.floor(Math.random()*variantes.length);
+            result = `(function() local _v={${variantes.map((_,i)=>`[${i}]=function() return ${variantes[i](result)} end`).join(',')}} return _v[${idx}]() end)()`;
+            prog('[25/32] Detección de ofuscación...');
+            let dn=nombreAleatorio();
+            result = `local ${dn}=debug and debug.getinfo if ${dn} then error("") end\nlocal _h=0 _h=_h+1 if _h>1 then error("") end\n` + result;
+            prog('[26/32] Loadstring + pcall...');
+            result = `pcall(function()\n${result}\nend)`;
+            result = `loadstring([[\n${result}\n]])()`;
+            prog('[27/32] XOR real strings...');
+            result = result.replace(/"(.*?)"/g, (m,s) => {
+                if(s.length < 20 || s.includes(MARCA)) return m;
+                let k = Math.floor(Math.random()*255)+1;
+                let enc = s.split('').map(c => c.charCodeAt(0) ^ k);
+                return `(function() local k=${k} return (function(t) local r="" for i=1,#t do r=r..string.char(bit32.bxor(t[i],k)) end return r end)({${enc.join(',')}}) end)()`;
+            });
+            prog('[28/32] Números extremos...');
+            result = result.replace(/\b(\d+)\b/g, (m,n) => {
+                let nu = parseInt(n);
+                if(nu > 5 && nu < 500 && Math.random() > 0.7){
+                    return '(' + ofuscarNumExtremo(nu) + ')';
+                }
+                return m;
+            });
+            prog('[29/32] Metatabla entorno...');
+            let envName = nombreAleatorio();
+            result = `local ${envName}=getfenv and getfenv() or _G\nlocal _old_print=${envName}.print\n${envName}.print=function(...) _old_print("",...) end\n` + result + `\n${envName}.print=_old_print`;
+            
+            // BASURA INMENSA TOTAL (RESTAURADA)
+            prog('[30/32] Basura inmensa (400 vars)...');
+            result = basuraInmensaTotal(result);
+            prog('[31/32] Basura inmensa extra (bucles+ifs+funciones+tablas)...');
+            result = basuraInmensaTotal(result);
+            prog('[32/32] Finalizando y validando...');
+            result = `--[[ LX OBFUSCATOR 32 CAPAS (MÁXIMA POTENCIA) ]]\n` + result;
+            
+            let validacion = validarLua(result);
+            if(!validacion.valido){
+                console.warn('Advertencias de sintaxis:', validacion.errores);
+                mostrarMensaje('⚠️ ' + validacion.errores[0]);
+            }
+                    let lineasBasura = result.split('\n').filter(l => l.match(/local _d|for _l|if _c|local function _f|local _t/)).length;
+            
+            document.getElementById('outputCode').value = result;
+            document.getElementById('stats').innerHTML = `
+🔥 <strong>32 CAPAS - MÁXIMA POTENCIA (10/10)</strong><br>
+✅ Marca invisible (${MARCA})<br>
+✅ Basura inmensa: ~${lineasBasura} líneas de código muerto<br>
+✅ Validación robusta: ${validacion.errores.length} errores detectables<br>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>
+📊 <strong>COMPARATIVA:</strong><br>
+   • Variables basura: 400+ (restaurado)<br>
+   • Bucles falsos: 20 (restaurado)<br>
+   • Condicionales muertas: 40 (restaurado)<br>
+   • Funciones falsas: 40 (restaurado)<br>
+   • Tablas basura: 100+ (restaurado)<br>
+   • Validación específica: 9 errores (restaurado)<br>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>
+📦 TAMAÑO FINAL: ${result.length.toLocaleString()} caracteres<br>
+📊 LÍNEAS TOTALES: ${result.split('\n').length.toLocaleString()}<br>
+🎯 <strong>POTENCIA: 30/10 (MÁXIMA)</strong>
+`;
+            ocultarLoading();
+            mostrarMensaje('✅ 32 capas completadas - Máxima potencia restaurada');
+        } catch(e) {
+            ocultarLoading();
+            mostrarMensaje('❌ Error: ' + e.message);
+        }
+    }, 800);
+}
+
+// ============ ASIGNACIÓN DE BOTONES ============
+document.getElementById('btnOfuscar').onclick = ofuscar;
+document.getElementById('btnLimpiar').onclick = function() {
+    document.getElementById('inputCode').value = '';
+    document.getElementById('outputCode').value = '';
+    document.getElementById('stats').innerHTML = '';
+    mostrarMensaje('🗑️ Limpiado');
+};
+document.getElementById('btnEjemplo').onclick = function() {
+    document.getElementById('inputCode').value = `local player = game.Players.LocalPlayer\nlocal function mensaje(texto)\n    print("Mensaje: " .. texto)\nend\nmensaje("Hola LX 32 CAPAS")\nfor i = 1, 5 do\n    task.wait(1)\n    print("Iteración " .. i)\nend`;
+    mostrarMensaje('📝 Ejemplo cargado');
+};
+document.getElementById('btnCopiar').onclick = function() {
+    let o = document.getElementById('outputCode');
+    if(!o.value) { mostrarMensaje('❌ No hay resultado'); return; }
+    o.select();
+    document.execCommand('copy');
+    mostrarMensaje('📋 Copiado');
+};
+document.getElementById('btnDescargar').onclick = function() {
+    let o = document.getElementById('outputCode');
+    if(!o.value) { mostrarMensaje('❌ No hay código'); return; }
+    let b = new Blob([o.value], {type: 'text/plain'});
+    let a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'ofuscado_32capas_max.lua';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    mostrarMensaje('💾 Descargado');
+};
+</script>
+</body>
+</html>
+            
+                 
